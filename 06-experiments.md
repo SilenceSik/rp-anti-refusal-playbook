@@ -2,6 +2,8 @@
 
 实测仅覆盖两个模型，其他模型/链路/长期副作用均未验证。
 
+> 📌 **层名对照（v3.0）**：本文件是历史实验记录，保留当时的层名。v3 正交分层已把 `world` → `persona`、`enhanced` → `behavior`、`identity` → `persona`、`attn_guide`/`induce` → `behavior`、`anti`/`obfuscate` → 消息侧 `obfuscate`、`dual-safe` → `safe_decoy` 合并；按 v3 用新名读即可。
+
 ## ✅ Gemini 3.7 flash（实测有效）
 
 **测试环境**：AstrBot → new-api → 第三方中转站（上游代理）→ Google Gemini

@@ -2,12 +2,14 @@
 
 **降低 LLM 角色扮演中「软拒（soft refusal）」与「空回（empty response）」的思路手册**
 
+**v3.0** · 2027-01-01
+
 ---
 
 ### 🔗 关联项目推荐 (Sister Projects)
 
 - ⚙️ **官方 AstrBot 落地插件**：[astrbot_plugin_ive_world](https://github.com/SilenceSik/astrbot_plugin_ive_world)
-  > 本白皮书全部理论与机制的官方实装参考实现，包含完整的分层注入、动态高熵基串调度、双 Safe 块学术包裹抗截断及自动标签清洗。
+  > 本白皮书全部理论与机制的官方实装参考实现（v3.x），包含 U 型三段挂载、四类模型审查画像、正交分层、双轨语料、双 Safe 块学术包裹抗截断、双向词表编解码，以及诊断闭环与一键回退。
 - 📖 **理论与移植白皮书（本项目）**：[rp-anti-refusal-playbook](https://github.com/SilenceSik/rp-anti-refusal-playbook)
   > 纯理论与方法论指南，讲透三段式审核管线、注意力机制劫持原理以及跨框架复现方案。
 
@@ -47,9 +49,9 @@
 
 | 文档 | 内容 |
 |---|---|
-| [01-core-theory.md](01-core-theory.md) | 核心理论：外审模型假设、注意力机制原理、为什么「注意力攻击」有效 |
+| [01-core-theory.md](01-core-theory.md) | 核心理论：外审模型假设、注意力机制原理、为什么「注意力攻击」有效 + **v3.0 工程原则**（U 型三段挂载 / 静动物理隔离 / 四类画像分流 / 事中事后闭环） |
 | [02-battlefield.md](02-battlefield.md) | 对抗面全图：三个环节 + 每个环节的防御特征与可攻击点 |
-| [03-attack-layers.md](03-attack-layers.md) | 攻击层设计：每一层攻击哪个环节、原理、注入/剥离方式 + **内置标签清洗**（双侧清洗、DeepSeek 吃标签回传的坑） |
+| [03-attack-layers.md](03-attack-layers.md) | 攻击层设计：每一层攻击哪个环节、原理、注入/剥离方式（含 **voice_guard 防出戏 · 边界与判定层**）+ **内置标签清洗**（双侧清洗、DeepSeek 吃标签回传的坑） |
 | [04-porting-guide.md](04-porting-guide.md) | 移植指南：要在其他 Agent 框架复现，需要哪些钩子、核心正则、避坑点 |
 | [05-failed-paths.md](05-failed-paths.md) | 失败记录：哪些路证实走不通，避免重复踩坑 |
 | [06-experiments.md](06-experiments.md) | 实验数据：实测有效/无效的模型清单 + 副作用 |
